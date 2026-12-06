@@ -19,6 +19,7 @@
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="teams.html" class="active">Teams</a></li>
+      <li><a href="15u.html" class="hot">15U Showcase</a></li>
       <li><a href="coaches.html">Coaches</a></li>
       <li><a href="index.html#tryouts">Tryouts</a></li>
       <li><a href="index.html#contact">Contact</a></li>
@@ -125,7 +126,7 @@ function renderTeam(key){
   document.getElementById('team-mount').innerHTML =
     '<div class="team-detail reveal">'+
       '<div><span class="label gold">'+t.division+' &middot; '+t.level+'</span><h2>'+t.name+'</h2>'+t.blurb.map(function(p){return '<p>'+p+'</p>';}).join('')+
-      '<div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="index.html#tryouts">Tryout info</a><a class="btn" href="tel:+17875601375">Call 787-560-1375</a></div></div>'+
+      '<div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="'+(key==='gold'?'15u.html':'index.html#tryouts')+'">'+(key==='gold'?'15U Showcase page':'Tryout info')+'</a><a class="btn" href="tel:+17875601375">Call 787-560-1375</a></div></div>'+
       '<div class="facts">'+
         '<div class="row"><span>Division</span><span>'+t.division+'</span></div>'+
         '<div class="row"><span>Level</span><span>'+t.level+'</span></div>'+
