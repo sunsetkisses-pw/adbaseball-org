@@ -190,7 +190,9 @@ footer{border-top:1px solid var(--line);padding:70px 0 34px}
 .lang-toggle:hover{border-color:var(--accent);color:var(--accent)}
 .u15-hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;padding:0 0 90px}
 .u15-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.u15-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,13,.55) 0%,rgba(14,13,13,.25) 35%,rgba(14,13,13,.85) 72%,var(--bg) 100%)}
+.u15-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,13,13,.88) 0%,rgba(14,13,13,.6) 38%,rgba(14,13,13,.1) 70%,rgba(14,13,13,0) 100%),linear-gradient(180deg,rgba(14,13,13,.6) 0%,rgba(14,13,13,.15) 30%,rgba(14,13,13,.55) 70%,var(--bg) 100%)}
+.u15-hero>img{object-position:70% 40%}
+@media(max-width:960px){.u15-hero::after{background:linear-gradient(180deg,rgba(14,13,13,.55) 0%,rgba(14,13,13,.35) 35%,rgba(14,13,13,.9) 65%,var(--bg) 100%)}}
 .u15-hero .wrap{position:relative;z-index:2;width:100%}
 .u15-hero h1{font-size:clamp(4.2rem,15vw,12rem);line-height:.88;letter-spacing:-.02em;text-transform:uppercase;font-weight:300}
 .u15-hero h1 .g{color:var(--accent)}
