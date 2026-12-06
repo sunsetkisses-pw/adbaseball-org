@@ -3,528 +3,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AD Baseball Organization | Elite Select Baseball · Houston, TX</title>
-<meta name="description" content="The official home of AD Baseball Organization. Elite select youth baseball in Houston, TX led by MLB veteran Alex Diaz. Now forming two 14U Major teams for Fall 2026 - Spring 2027.">
-
-<!-- ============================================================
-     AD BASEBALL ORG — HOMEPAGE MOCKUP
-     ------------------------------------------------------------
-     EDIT ME #1: Swap the second team name here & throughout.
-       Currently: "EMPIRE"  (alternatives: VENOM / REIGN / OUTLAWS)
-     EDIT ME #2: Replace YOUTUBE_VIDEO_ID below with your real ID
-       e.g. https://www.youtube.com/embed/YOUR_ID
-     EDIT ME #3: Phone / email / links are wired to live values.
-     ============================================================ -->
-
-<style>
-  :root{
-    --black:#0a0c10;
-    --panel:#111620;
-    --panel-2:#161c28;
-    --crimson:#d11919;
-    --crimson-bright:#ff2a2a;
-    --gold:#f5b418;
-    --gold-soft:#ffd24a;
-    --text:#eef2f7;
-    --muted:#9aa6b6;
-    --line:rgba(255,255,255,.08);
-    --shadow:0 20px 60px rgba(0,0,0,.55);
-    --radius:18px;
-    --maxw:1180px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-    background:var(--black);color:var(--text);line-height:1.6;
-    overflow-x:hidden;-webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{font-weight:900;line-height:1.04;letter-spacing:-.02em;text-transform:uppercase}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-  .accent{color:var(--crimson-bright)}
-  .gold{color:var(--gold)}
-
-  /* ---------- NAV ---------- */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
-    padding:20px 0;
-  }
-  header.scrolled{
-    background:rgba(10,12,16,.85);backdrop-filter:blur(14px);
-    box-shadow:0 8px 30px rgba(0,0,0,.5);padding:12px 0;border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.25rem;letter-spacing:.04em}
-  .brand .mark{
-    width:42px;height:42px;border-radius:11px;flex:none;
-    background:linear-gradient(135deg,var(--crimson),var(--gold));
-    display:grid;place-items:center;font-size:1.2rem;color:#fff;
-    box-shadow:0 6px 20px rgba(209,25,25,.45);
-  }
-  .brand small{display:block;font-size:.6rem;color:var(--muted);letter-spacing:.28em;font-weight:700}
-  nav ul{display:flex;gap:30px;list-style:none;align-items:center}
-  nav a{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:color .2s;position:relative}
-  nav a:hover{color:var(--text)}
-  nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--crimson-bright);transition:width .25s}
-  nav a:hover::after{width:100%}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;
-    font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:.82rem;
-    padding:13px 24px;border-radius:50px;transition:transform .15s ease, box-shadow .25s ease;
-  }
-  .btn-primary{background:linear-gradient(135deg,var(--crimson),var(--crimson-bright));color:#fff;box-shadow:0 10px 30px rgba(209,25,25,.45)}
-  .btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 40px rgba(255,42,42,.55)}
-  .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#1a1205;box-shadow:0 10px 30px rgba(245,180,24,.4)}
-  .btn-gold:hover{transform:translateY(-3px) scale(1.03)}
-  .btn-ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
-  .btn-ghost:hover{border-color:var(--crimson-bright);transform:translateY(-3px)}
-  .hamb{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
-  .hamb span{width:26px;height:3px;background:var(--text);border-radius:3px;transition:.3s}
-
-  /* ---------- HERO ---------- */
-  .hero{
-    position:relative;min-height:100vh;display:flex;align-items:center;
-    padding:140px 0 80px;overflow:hidden;
-    background:
-      radial-gradient(900px 500px at 80% 10%,rgba(209,25,25,.22),transparent 60%),
-      radial-gradient(700px 500px at 10% 90%,rgba(245,180,24,.13),transparent 60%),
-      var(--black);
-  }
-  .hero::before{
-    content:"";position:absolute;inset:0;opacity:.4;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:54px 54px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%);
-  }
-  .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:float 9s ease-in-out infinite}
-  .orb.a{width:340px;height:340px;background:var(--crimson);top:-60px;right:8%}
-  .orb.b{width:280px;height:280px;background:var(--gold);bottom:-40px;left:-40px;animation-delay:-4s}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-32px)}}
-  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
-  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:800;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:22px;
-    border:1px solid rgba(245,180,24,.35);padding:8px 16px;border-radius:50px;background:rgba(245,180,24,.06)}
-  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--crimson-bright);box-shadow:0 0 0 0 rgba(255,42,42,.6);animation:pulse 2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,42,42,.6)}70%{box-shadow:0 0 0 12px rgba(255,42,42,0)}100%{box-shadow:0 0 0 0 rgba(255,42,42,0)}}
-  .hero h1{font-size:clamp(2.7rem,6.5vw,5rem);margin-bottom:20px}
-  .hero h1 .line2{
-    background:linear-gradient(135deg,var(--crimson-bright),var(--gold));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero p.lead{font-size:1.1rem;color:var(--muted);max-width:520px;margin-bottom:32px}
-  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-stats{display:flex;gap:34px;margin-top:42px;flex-wrap:wrap}
-  .hero-stats .num{font-size:2.2rem;font-weight:900;color:#fff;line-height:1}
-  .hero-stats .lbl{font-size:.72rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-
-  /* video frame */
-  .video-card{
-    position:relative;border-radius:var(--radius);overflow:hidden;
-    border:1px solid var(--line);box-shadow:var(--shadow);
-    background:#000;aspect-ratio:16/9;
-  }
-  .video-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .video-tag{position:absolute;top:14px;left:14px;z-index:3;background:rgba(209,25,25,.92);color:#fff;
-    font-size:.66rem;font-weight:800;letter-spacing:.16em;padding:6px 12px;border-radius:50px;text-transform:uppercase}
-
-  /* ---------- TICKER ---------- */
-  .ticker{background:linear-gradient(90deg,var(--crimson),var(--crimson-bright));overflow:hidden;white-space:nowrap;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(0,0,0,.3)}
-  .ticker .track{display:inline-flex;gap:50px;padding:13px 0;animation:scroll 26s linear infinite;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
-  .ticker .track span{display:inline-flex;align-items:center;gap:50px}
-  .ticker .track i{color:var(--gold-soft);font-style:normal}
-  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-  /* ---------- SECTIONS ---------- */
-  section{padding:96px 0;position:relative}
-  .sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
-  .sec-head .kick{font-size:.76rem;letter-spacing:.24em;color:var(--crimson-bright);font-weight:800;text-transform:uppercase;margin-bottom:14px}
-  .sec-head h2{font-size:clamp(2rem,4.5vw,3.2rem)}
-  .sec-head p{color:var(--muted);margin-top:16px;font-size:1.05rem}
-
-  /* TEAMS */
-  .teams{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .team-card{
-    position:relative;border-radius:var(--radius);padding:40px 36px;overflow:hidden;
-    border:1px solid var(--line);background:var(--panel);transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-  }
-  .team-card::before{content:"";position:absolute;inset:0;opacity:.16;transition:opacity .3s}
-  .team-card.elite::before{background:radial-gradient(500px 300px at 80% -10%,var(--gold),transparent 60%)}
-  .team-card.empire::before{background:radial-gradient(500px 300px at 80% -10%,var(--crimson),transparent 60%)}
-  .team-card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
-  .team-card.elite:hover{border-color:rgba(245,180,24,.5)}
-  .team-card.empire:hover{border-color:rgba(255,42,42,.5)}
-  .team-card:hover::before{opacity:.3}
-  .team-card .badge{position:relative;z-index:2;display:inline-flex;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:50px;margin-bottom:20px}
-  .elite .badge{background:rgba(245,180,24,.15);color:var(--gold-soft);border:1px solid rgba(245,180,24,.4)}
-  .empire .badge{background:rgba(255,42,42,.15);color:#ff7a7a;border:1px solid rgba(255,42,42,.4)}
-  .team-card h3{position:relative;z-index:2;font-size:2rem;margin-bottom:6px}
-  .team-card .sub{position:relative;z-index:2;color:var(--muted);font-weight:700;letter-spacing:.05em;font-size:.85rem;text-transform:uppercase;margin-bottom:20px}
-  .team-card ul{position:relative;z-index:2;list-style:none;margin-bottom:28px;display:grid;gap:11px}
-  .team-card li{display:flex;gap:11px;color:var(--text);font-size:.95rem}
-  .team-card li::before{content:"\25B8";color:var(--crimson-bright);font-weight:900}
-  .elite li::before{color:var(--gold)}
-  .team-card .foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:20px}
-  .team-card .season{font-size:.75rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
-
-  /* COACH */
-  .coach{background:var(--panel);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:grid;grid-template-columns:.85fr 1.15fr}
-  .coach-photo{background:
-      linear-gradient(180deg,transparent,rgba(10,12,16,.5)),
-      radial-gradient(circle at 50% 30%,var(--panel-2),var(--black));
-      min-height:420px;position:relative;display:grid;place-items:center;text-align:center;padding:30px}
-  .coach-photo .ph{color:var(--muted);font-size:.8rem;letter-spacing:.1em}
-  .coach-photo .big-num{font-size:5rem;font-weight:900;color:#fff;opacity:.12;position:absolute;bottom:10px;right:24px}
-  .coach-photo .pin{font-size:3.4rem}
-  .coach-body{padding:48px 44px}
-  .coach-body .kick{font-size:.76rem;letter-spacing:.24em;color:var(--crimson-bright);font-weight:800;text-transform:uppercase;margin-bottom:12px}
-  .coach-body h2{font-size:2.4rem;margin-bottom:6px}
-  .coach-body .role{color:var(--gold);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;margin-bottom:20px}
-  .coach-body p{color:var(--muted);margin-bottom:16px}
-  .mlb-stats{display:flex;gap:30px;margin-top:24px;flex-wrap:wrap}
-  .mlb-stats .num{font-size:2.1rem;font-weight:900;color:#fff}
-  .mlb-stats .lbl{font-size:.7rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-
-  /* FEATURES */
-  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  .feat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;transition:transform .3s,border-color .3s,background .3s}
-  .feat:hover{transform:translateY(-6px);border-color:rgba(255,42,42,.4);background:var(--panel-2)}
-  .feat .ic{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px;background:linear-gradient(135deg,rgba(209,25,25,.2),rgba(245,180,24,.2));border:1px solid var(--line)}
-  .feat h3{font-size:1.05rem;margin-bottom:8px;text-transform:none;letter-spacing:0}
-  .feat p{color:var(--muted);font-size:.9rem}
-
-  /* TRYOUTS */
-  .tryouts{position:relative;background:
-      radial-gradient(700px 400px at 85% 20%,rgba(209,25,25,.18),transparent 60%),
-      linear-gradient(180deg,var(--panel),var(--black))}
-  .tryout-card{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius);padding:44px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;box-shadow:var(--shadow)}
-  .tryout-card h2{font-size:2.2rem;margin-bottom:16px}
-  .tryout-card .siren{display:inline-block;animation:wig 1.4s ease-in-out infinite}
-  @keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
-  .ty-info{display:grid;gap:14px;margin:22px 0}
-  .ty-info div{display:flex;gap:12px;align-items:center;font-size:.98rem}
-  .ty-info .ti{width:38px;height:38px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(255,42,42,.12);border:1px solid rgba(255,42,42,.3)}
-  .ty-info b{color:#fff}.ty-info span{color:var(--muted)}
-  .ty-cta{text-align:center;border-left:1px solid var(--line);padding-left:40px}
-  .ty-cta .pricepill{font-size:.75rem;color:var(--gold);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
-  .ty-cta p{color:var(--muted);font-size:.86rem;margin-top:16px}
-
-  /* DONATE / CTA band */
-  .band{background:linear-gradient(135deg,var(--crimson),#8f0f0f);text-align:center;border-radius:var(--radius);padding:60px 40px;position:relative;overflow:hidden}
-  .band::after{content:"\26BE";position:absolute;font-size:18rem;right:-30px;top:-40px;opacity:.07}
-  .band h2{font-size:clamp(1.8rem,4vw,2.8rem);color:#fff}
-  .band p{color:rgba(255,255,255,.85);max-width:560px;margin:14px auto 28px}
-
-  /* CONTACT */
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .contact-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:40px}
-  .contact-card h3{font-size:1.4rem;margin-bottom:18px}
-  .contact-row{display:flex;gap:14px;align-items:center;margin-bottom:16px}
-  .contact-row .ic{width:46px;height:46px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:1.2rem;background:linear-gradient(135deg,rgba(209,25,25,.2),rgba(245,180,24,.2));border:1px solid var(--line)}
-  .contact-row b{display:block;color:#fff}.contact-row span{color:var(--muted);font-size:.88rem}
-  .socials{display:flex;gap:12px;margin-top:24px}
-  .socials a{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);font-weight:800;transition:.25s;background:var(--panel-2)}
-  .socials a:hover{border-color:var(--crimson-bright);transform:translateY(-4px);color:var(--crimson-bright)}
-  form .fld{margin-bottom:16px}
-  form label{display:block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:7px}
-  form input,form select,form textarea{width:100%;padding:13px 15px;border-radius:11px;border:1px solid var(--line);background:var(--black);color:var(--text);font-family:inherit;font-size:.95rem}
-  form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--crimson-bright)}
-
-  /* FOOTER */
-  footer{border-top:1px solid var(--line);padding:50px 0 30px;background:var(--panel)}
-  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
-  .foot-links{display:flex;gap:24px;flex-wrap:wrap}
-  .foot-links a{color:var(--muted);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
-  .foot-links a:hover{color:var(--text)}
-  .copy{color:var(--muted);font-size:.8rem;margin-top:24px;text-align:center;border-top:1px solid var(--line);padding-top:22px}
-
-  /* REVEAL ANIM */
-  .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease, transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-  .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
-
-  /* RESPONSIVE */
-  @media(max-width:900px){
-    nav ul{position:fixed;inset:0 0 0 auto;width:75%;max-width:320px;flex-direction:column;background:var(--panel);
-      padding:100px 30px;gap:22px;transform:translateX(100%);transition:transform .35s ease;box-shadow:var(--shadow);align-items:flex-start}
-    nav ul.open{transform:none}
-    .hamb{display:flex}
-    .hero .wrap{grid-template-columns:1fr;gap:34px}
-    .coach{grid-template-columns:1fr}
-    .teams,.contact-grid,.tryout-card{grid-template-columns:1fr}
-    .features{grid-template-columns:1fr 1fr}
-    .ty-cta{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:30px}
-    .nav .btn.desk{display:none}
-  }
-  @media(max-width:540px){.features{grid-template-columns:1fr}.hero-stats{gap:24px}}
-</style>
+<title>AD Baseball Organization | Select Baseball · Houston, TX</title>
+<meta name="description" content="AD Baseball Organization — select youth baseball in Houston, TX, led by MLB veteran Alex Diaz. 14U Elite, 14U Black and 15U Gold for the 2027 season.">
+<meta property="og:title" content="AD Baseball Organization | Select Baseball · Houston, TX">
+<meta property="og:description" content="AD Baseball Organization — select youth baseball in Houston, TX, led by MLB veteran Alex Diaz. 14U Elite, 14U Black and 15U Gold for the 2027 season.">
+<meta property="og:image" content="/images/photo-02.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 792 612'%3E%3Cpath fill='%23c9a84c' d='M542.12,324.89c-7.3-2.44-14.91-3.84-22.61-4.14c-37.3-1.49-159.93-0.69-178.94,72.51 c0,0-6.86,34.32,24.96,31.2c0,0,30.48-2.8,24.46-24.53c-0.84-3.03-3.46-5.39-6.6-5.57c-2.73-0.16-5.69,1.09-6.63,6.71 c0,0-15.91,2.81-2.18-15.6c0,0,17.47-28.08,74.57-25.9l-54.13,230.78l-7.02-36.51c0,0-91.06,48.31-99.84-75.71 c0,0-9.98-104.69,104-156.76c0,0-39.1-12.13-12.48-62.88l35.77-70.72l54.91-0.83c0,0,6.96,114.63-41.13,124.92 c0,0.22-0.01,0.45-0.01,0.71h112.63c0-0.25,0-0.51,0-0.77c-11.05-3.73-35.65-24.42-26.02-136.16c-0.03,0-0.06-0.01-0.1-0.01 l0.96-21.12c0.02,0,0.03,0,0.05,0c-0.45-29.37,0.28-121.11,26.01-148.93H437.08c0,0,23.94,11.65,8.48,45.22l-35.21,66.77 l-5.72,11.14c0,0-8.32,22.46-49.92,14.56l24.13,29.95c0,0-129.79,276.63-201.34,284.95h64.48c0,0,0.62-30.58,9.98-36.81 c0,0,5.95,163.77,106.28,181.44l0,0c14.32,3.69,39.63,2.45,39.63,2.45c27.63,3.31,141.55,8.56,199.77-118.79 C597.65,486.45,660.96,364.64,542.12,324.89z M470.36,83.77v58.24h-34.11L470.36,83.77z M569.32,429.12 C557.69,555,442.28,561.74,442.28,561.74l45.55-194.06l-14.98-13.73c36.2-0.41,59,8.88,73.32,20.25 C562.7,387.33,571.26,408.12,569.32,429.12z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<!-- ===== NAV ===== -->
-<header id="hdr">
-  <div class="wrap nav">
-    <a href="#top" class="brand">
-      <svg width="54" height="42" viewBox="0 0 792 612" style="flex:none" aria-label="AD Baseball logo"><defs><linearGradient id="hlogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#f5b418"/></linearGradient></defs><path fill="url(#hlogo)" d="M542.12,324.89c-7.3-2.44-14.91-3.84-22.61-4.14c-37.3-1.49-159.93-0.69-178.94,72.51 c0,0-6.86,34.32,24.96,31.2c0,0,30.48-2.8,24.46-24.53c-0.84-3.03-3.46-5.39-6.6-5.57c-2.73-0.16-5.69,1.09-6.63,6.71 c0,0-15.91,2.81-2.18-15.6c0,0,17.47-28.08,74.57-25.9l-54.13,230.78l-7.02-36.51c0,0-91.06,48.31-99.84-75.71 c0,0-9.98-104.69,104-156.76c0,0-39.1-12.13-12.48-62.88l35.77-70.72l54.91-0.83c0,0,6.96,114.63-41.13,124.92 c0,0.22-0.01,0.45-0.01,0.71h112.63c0-0.25,0-0.51,0-0.77c-11.05-3.73-35.65-24.42-26.02-136.16c-0.03,0-0.06-0.01-0.1-0.01 l0.96-21.12c0.02,0,0.03,0,0.05,0c-0.45-29.37,0.28-121.11,26.01-148.93H437.08c0,0,23.94,11.65,8.48,45.22l-35.21,66.77 l-5.72,11.14c0,0-8.32,22.46-49.92,14.56l24.13,29.95c0,0-129.79,276.63-201.34,284.95h64.48c0,0,0.62-30.58,9.98-36.81 c0,0,5.95,163.77,106.28,181.44l0,0c14.32,3.69,39.63,2.45,39.63,2.45c27.63,3.31,141.55,8.56,199.77-118.79 C597.65,486.45,660.96,364.64,542.12,324.89z M470.36,83.77v58.24h-34.11L470.36,83.77z M569.32,429.12 C557.69,555,442.28,561.74,442.28,561.74l45.55-194.06l-14.98-13.73c36.2-0.41,59,8.88,73.32,20.25 C562.7,387.33,571.26,408.12,569.32,429.12z"/></svg>
-      <span>AD BASEBALL<small>ORGANIZATION</small></span>
-    </a>
-    <nav>
-      <ul id="menu">
-        <li><a href="teams.html">Teams</a></li>
-        <li><a href="coaches.html">Coaches</a></li>
-        <li><a href="#program">Program</a></li>
-        <li><a href="#tryouts">Tryouts</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a class="btn btn-primary" href="#tryouts">Tryout Now</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-gold desk" href="https://www.zeffy.com/en-US/donation-form/empower-young-athletes-donate-to-ad-baseballs-fall-2025-program" target="_blank" rel="noopener">Donate</a>
-    <button class="hamb" id="hamb" aria-label="Menu"><span></span><span></span><span></span></button>
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><svg width="46" height="36" viewBox="0 0 792 612" aria-hidden="true"><path fill="#c9a84c" d="M542.12,324.89c-7.3-2.44-14.91-3.84-22.61-4.14c-37.3-1.49-159.93-0.69-178.94,72.51 c0,0-6.86,34.32,24.96,31.2c0,0,30.48-2.8,24.46-24.53c-0.84-3.03-3.46-5.39-6.6-5.57c-2.73-0.16-5.69,1.09-6.63,6.71 c0,0-15.91,2.81-2.18-15.6c0,0,17.47-28.08,74.57-25.9l-54.13,230.78l-7.02-36.51c0,0-91.06,48.31-99.84-75.71 c0,0-9.98-104.69,104-156.76c0,0-39.1-12.13-12.48-62.88l35.77-70.72l54.91-0.83c0,0,6.96,114.63-41.13,124.92 c0,0.22-0.01,0.45-0.01,0.71h112.63c0-0.25,0-0.51,0-0.77c-11.05-3.73-35.65-24.42-26.02-136.16c-0.03,0-0.06-0.01-0.1-0.01 l0.96-21.12c0.02,0,0.03,0,0.05,0c-0.45-29.37,0.28-121.11,26.01-148.93H437.08c0,0,23.94,11.65,8.48,45.22l-35.21,66.77 l-5.72,11.14c0,0-8.32,22.46-49.92,14.56l24.13,29.95c0,0-129.79,276.63-201.34,284.95h64.48c0,0,0.62-30.58,9.98-36.81 c0,0,5.95,163.77,106.28,181.44l0,0c14.32,3.69,39.63,2.45,39.63,2.45c27.63,3.31,141.55,8.56,199.77-118.79 C597.65,486.45,660.96,364.64,542.12,324.89z M470.36,83.77v58.24h-34.11L470.36,83.77z M569.32,429.12 C557.69,555,442.28,561.74,442.28,561.74l45.55-194.06l-14.98-13.73c36.2-0.41,59,8.88,73.32,20.25 C562.7,387.33,571.26,408.12,569.32,429.12z"/></svg><span>AD Baseball</span></a>
+    <button class="burger" aria-label="Menu"><span></span><span></span></button>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="teams.html">Teams</a></li>
+      <li><a href="coaches.html">Coaches</a></li>
+      <li><a href="index.html#tryouts">Tryouts</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a class="cta" href="https://www.zeffy.com/en-US/donation-form/empower-young-athletes-donate-to-ad-baseballs-fall-2025-program" target="_blank" rel="noopener">Donate</a></li>
+    </ul>
   </div>
 </header>
 
-<!-- ===== HERO ===== -->
-<section class="hero" id="top">
-  <div class="orb a"></div><div class="orb b"></div>
+<section class="hero">
+  <div class="diamond" style="width:70px;height:70px;left:8%;top:16%"></div>
+  <div class="diamond" style="width:36px;height:36px;right:18%;top:22%;animation-delay:-3s"></div>
+  <div class="diamond" style="width:90px;height:90px;right:9%;bottom:20%;animation-delay:-6s"></div>
+  <div class="diamond" style="width:26px;height:26px;left:15%;bottom:16%;animation-delay:-9s"></div>
   <div class="wrap">
-    <div>
-      <span class="eyebrow"><span class="dot"></span> Now Forming · Fall 2026 &ndash; Spring 2027</span>
-      <h1>Built Different.<br><span class="line2">Play Elite.</span></h1>
-      <p class="lead">The official home of the AD Baseball Organization &mdash; Houston's premier select program, led by 20-year MLB veteran Alex Diaz. We're launching <b style="color:#fff">two new 14U Major teams</b> for the 2026&ndash;27 season.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#tryouts">&#9918; Book a Tryout</a>
-        <a class="btn btn-ghost" href="#video">&#9654; Watch the Film</a>
-      </div>
-      <div class="hero-stats">
-        <div><div class="num" data-count="20">0</div><div class="lbl">Yrs MLB Experience</div></div>
-        <div><div class="num" data-count="7">0</div><div class="lbl">Championships</div></div>
-        <div><div class="num" data-count="2">0</div><div class="lbl">New 14U Majors</div></div>
-      </div>
-    </div>
-    <div id="video">
-      <div class="video-card">
-        <span class="video-tag">&#9654; 2026 Highlight Reel</span>
-        <!-- EDIT ME #2: replace YOUTUBE_VIDEO_ID with your real video ID -->
-        <iframe src="https://www.youtube.com/embed/YOUTUBE_VIDEO_ID?rel=0&modestbranding=1"
-                title="AD Baseball Highlight Reel" loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
+    <span class="label">AD Baseball Organization &middot; Houston, Texas</span>
+    <h1>Develop.<br>Compete. Excel.</h1>
+    <p class="lead">Select baseball led by MLB veteran Alex Diaz. Three teams for the 2027 season: 14U Elite, 14U Black, and our new 15U Gold showcase team.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="teams.html">Meet the Teams</a>
+      <a class="btn" href="#tryouts">Tryouts</a>
     </div>
   </div>
 </section>
 
-<!-- ===== TICKER ===== -->
-<div class="ticker">
-  <div class="track">
-    <span>&#9918; AD BASEBALL ELITE 14U <i>&bull;</i> AD BASEBALL EMPIRE 14U <i>&bull;</i> MLB-LED COACHING <i>&bull;</i> HOUSTON, TX <i>&bull;</i> SELECT BASEBALL <i>&bull;</i> TRYOUTS OPEN <i>&bull;</i></span>
-    <span>&#9918; AD BASEBALL ELITE 14U <i>&bull;</i> AD BASEBALL EMPIRE 14U <i>&bull;</i> MLB-LED COACHING <i>&bull;</i> HOUSTON, TX <i>&bull;</i> SELECT BASEBALL <i>&bull;</i> TRYOUTS OPEN <i>&bull;</i></span>
-  </div>
+<div class="band-photo">
+  <img src="images/photo-02.jpg" alt="AD Baseball celebrating a Perfect Game tournament championship">
+  <div class="cap reveal"><span class="label gold">A winning tradition</span><h2>Built on championships.</h2></div>
 </div>
 
-<!-- ===== TEAMS ===== -->
 <section id="teams">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kick">2026&ndash;27 Rosters</div>
-      <h2>Two Teams. One Standard.</h2>
-      <p>Both 14U Major squads train under the same elite system &mdash; built to develop players for high school, showcase, and college baseball.</p>
+      <span class="label">2027 Season</span>
+      <h2>Our Teams</h2>
+      <p>Three rosters, one standard. Every team trains in the same system under the same staff.</p>
     </div>
     <div class="teams">
-      <div class="team-card elite reveal d1">
-        <span class="badge">&#11088; Flagship</span>
-        <h3>AD Baseball <span class="gold">Elite</span></h3>
-        <div class="sub">14U Majors</div>
-        <ul>
-          <li>Top-tier travel & showcase tournament schedule</li>
-          <li>Advanced hitting, fielding & pitching development</li>
-          <li>Baseball IQ and situational training</li>
-          <li>College & recruiting exposure track</li>
-        </ul>
-        <div class="foot">
-          <span class="season">Fall '26 &ndash; Spring '27</span>
-          <a class="btn btn-gold" href="#tryouts">Tryout</a>
-        </div>
+      <div class="team-card reveal">
+        <div class="div">14U</div>
+        <h3>AD Baseball Elite</h3>
+        <span class="pill">Majors</span>
+        <p>Our flagship 14U squad, built for top-level select and Perfect Game competition.</p>
+        <a class="link-arrow" href="teams.html#elite">View team &rarr;</a>
       </div>
-      <div class="team-card empire reveal d2">
-        <!-- EDIT ME #1: "EMPIRE" — swap for VENOM / REIGN / OUTLAWS -->
-        <span class="badge">&#128293; New for 2026</span>
-        <h3>AD Baseball <span class="accent">Empire</span></h3>
-        <div class="sub">14U Majors</div>
-        <ul>
-          <li>Competitive select roster, brand-new for 2026</li>
-          <li>Same elite coaching system & facilities</li>
-          <li>Discipline, confidence & leadership focus</li>
-          <li>Real reps in a high-compete environment</li>
-        </ul>
-        <div class="foot">
-          <span class="season">Fall '26 &ndash; Spring '27</span>
-          <a class="btn btn-primary" href="#tryouts">Tryout</a>
-        </div>
+      <div class="team-card reveal">
+        <div class="div">14U</div>
+        <h3>AD Baseball Black</h3>
+        <span class="pill">Majors</span>
+        <p>A competitive 14U roster developing players for high school and beyond.</p>
+        <a class="link-arrow" href="teams.html#black">View team &rarr;</a>
+      </div>
+      <div class="team-card reveal">
+        <div class="div">15U</div>
+        <h3>AD Baseball 15U Gold</h3>
+        <span class="pill hot">Now recruiting</span>
+        <p>Our new showcase team, preparing to compete and get seen at Summer 2027 showcases.</p>
+        <a class="link-arrow" href="teams.html#gold">View team &rarr;</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== COACH ===== -->
-<section id="coach">
-  <div class="wrap">
-    <div class="coach reveal">
-      <div class="coach-photo">
-        <div>
-          <div class="pin">&#9918;</div>
-          <div class="ph">[ Photo of Coach Alex Diaz ]</div>
-        </div>
-        <div class="big-num">#AD</div>
+<section class="divider" id="coach">
+  <div class="wrap split">
+    <div class="reveal"><div class="frame"><img src="images/coach-alex.jpg" alt="Head Coach Alex Diaz"><span class="tag">Head Coach</span></div></div>
+    <div class="reveal">
+      <span class="label">Leading the program</span>
+      <h2>Alex Diaz</h2>
+      <p class="role muted">Head Coach &middot; AD Baseball Organization</p>
+      <p>An MLB veteran and the &ldquo;Baseball Kids Whisperer,&rdquo; Alex brings 20+ years of professional baseball, including the Milwaukee Brewers, Seattle Mariners, San Francisco Giants, Texas Rangers, and Houston Astros, plus 16 semi-finals, 12 Series del Caribe, and 7 Winter Ball championships.</p>
+      <p>He spent a decade as an amateur manager and six years as Baseball Coordinator at the Carlos Beltran Baseball Academy. Today his focus is developing young players for the college and pro levels.</p>
+      <div class="stats">
+        <div class="stat"><b>20+</b><span>Years in pro ball</span></div>
+        <div class="stat"><b>5</b><span>MLB teams</span></div>
+        <div class="stat"><b>7</b><span>Championships</span></div>
       </div>
-      <div class="coach-body">
-        <div class="kick">The Standard-Bearer</div>
-        <h2>Alex Diaz</h2>
-        <div class="role">Head Coach &middot; MLB Veteran</div>
-        <p>Known as the "Baseball Kids Whisperer," Alex Diaz brings 20+ years of MLB experience &mdash; including time with the Milwaukee Brewers, Seattle Mariners, San Francisco Giants, Texas Rangers, and Houston Astros &mdash; to every player who steps on the field.</p>
-        <p>With 16 semi-finals, 12 Series del Caribe, and 7 Winter Ball championships, plus a decade developing amateur talent, Alex's mission is simple: build players ready for the next level.</p>
-        <div class="mlb-stats">
-          <div><div class="num" data-count="20" data-suffix="+">0</div><div class="lbl">Years MLB</div></div>
-          <div><div class="num" data-count="5">0</div><div class="lbl">MLB Teams</div></div>
-          <div><div class="num" data-count="7">0</div><div class="lbl">Championships</div></div>
-        </div>
-      </div>
+      <div style="margin-top:34px"><a class="link-arrow" href="coaches.html">Meet the full staff &rarr;</a></div>
     </div>
   </div>
 </section>
 
-<!-- ===== PROGRAM / FEATURES ===== -->
-<section id="program" style="background:linear-gradient(180deg,var(--black),var(--panel))">
+<section class="divider">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kick">The AD Difference</div>
-      <h2>How We Build Players</h2>
-      <p>A complete development system &mdash; not just practice. Every rep has a purpose.</p>
+      <span class="label">Hardware</span>
+      <h2>Champions &amp; Finalists</h2>
+      <p>Perfect Game tournament titles, rings, and trophies earned by AD Baseball players.</p>
     </div>
-    <div class="features">
-      <div class="feat reveal d1"><div class="ic">&#9918;</div><h3>Real Skill Development</h3><p>Mechanics, timing, bat speed, footwork and glove work coached to MLB standards.</p></div>
-      <div class="feat reveal d1"><div class="ic">&#129504;</div><h3>Baseball IQ</h3><p>Situational understanding and decision-making that separates good players from great ones.</p></div>
-      <div class="feat reveal d2"><div class="ic">&#128170;</div><h3>Compete Environment</h3><p>A culture built on discipline, confidence, and leadership &mdash; on and off the field.</p></div>
-      <div class="feat reveal d3"><div class="ic">&#127891;</div><h3>Next-Level Track</h3><p>Exposure and a path toward high school, showcase, and college baseball.</p></div>
+    <div class="legacy reveal">
+      <figure><img src="images/photo-19.jpg" alt="Championship rings"><figcaption>Championship rings</figcaption></figure>
+      <figure><img src="images/photo-20.jpg" alt="Tournament trophies and belt"><figcaption>Tournament trophies</figcaption></figure>
+      <figure><img src="images/photo-08.jpg" alt="Perfect Game Texas finalist"><figcaption>PG Texas finalist</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ===== TRYOUTS ===== -->
-<section id="tryouts" class="tryouts">
+<section class="divider">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kick">Roster Spots Open</div>
-      <h2><span class="siren">&#128680;</span> 14U Majors Tryouts</h2>
-      <p>If your player is ready to compete, develop, and play at a higher level &mdash; this is the opportunity.</p>
+      <span class="label">On the field</span>
+      <h2>See the Work</h2>
     </div>
-    <div class="tryout-card reveal">
+    <!-- Replace the video ID below with the new AD Baseball video when it's ready -->
+    <div class="video reveal"><iframe src="https://www.youtube.com/embed/OFq3C_JBNHU?rel=0" title="AD Baseball video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  </div>
+</section>
+
+<section class="divider" id="tryouts">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">Join AD Baseball</span>
+      <h2>Tryouts</h2>
+      <p>We're building the 15U Gold showcase roster now and have limited open spots on our 14U teams. Coachable, hardworking players who love the game, this is your opportunity.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info reveal">
+        <span class="pill hot">Now recruiting</span>
+        <h3>15U Gold &middot; Summer 2027 Showcase</h3>
+        <p>Early preparation builds a champion. Tryout dates will be announced soon. Call or text to get on the list.</p>
+        <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="tel:+17875601375">Call 787-560-1375</a>
+          <a class="btn" href="sms:+17875601375">Text to RSVP</a>
+        </div>
+      </div>
+      <div class="info reveal">
+        <span class="label">Where we train</span>
+        <div style="margin-top:14px">
+          <div class="row"><span>Indoor</span><span>4521 Brittmoore Rd, Suite 4545, Houston 77041</span></div>
+          <div class="row"><span>Field</span><span>Bear Creek Park, Field #4, 15015 Clay Rd, Houston 77084</span></div>
+          <div class="row"><span>Teams</span><span>14U Elite &middot; 14U Black &middot; 15U Gold</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="divider">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="label">The AD family</span>
+      <h2>Team Moments</h2>
+    </div>
+    <div class="gallery reveal">
+<a href="images/photo-04.jpg"><img src="images/photo-04.jpg" alt="AD Baseball team photo" loading="lazy"></a>
+<a href="images/photo-09.jpg"><img src="images/photo-09.jpg" alt="AD Baseball team photo" loading="lazy"></a>
+<a href="images/photo-03.jpg"><img src="images/photo-03.jpg" alt="AD Baseball team photo" loading="lazy"></a>
+<a href="images/photo-14.jpg"><img src="images/photo-14.jpg" alt="AD Baseball team photo" loading="lazy"></a>
+<a href="images/photo-17.jpg"><img src="images/photo-17.jpg" alt="AD Baseball team photo" loading="lazy"></a>
+<a href="images/photo-05.jpg"><img src="images/photo-05.jpg" alt="AD Baseball team photo" loading="lazy"></a>
+<a href="images/photo-12.jpg"><img src="images/photo-12.jpg" alt="AD Baseball team photo" loading="lazy"></a>
+<a href="images/photo-15.jpg"><img src="images/photo-15.jpg" alt="AD Baseball team photo" loading="lazy"></a>
+    </div>
+    <div style="text-align:center;margin-top:40px"><a class="link-arrow" href="teams.html#moments">See all photos &rarr;</a></div>
+  </div>
+</section>
+
+<section class="donate divider">
+  <div class="wrap">
+    <span class="label gold">Support the program</span>
+    <h2>Empower Young Athletes</h2>
+    <p>Donations fund coaching, batting cages, equipment, and tournament travel. AD Baseball is a non-profit, and 100% of your gift goes to the players.</p>
+    <a class="btn btn-gold" href="https://www.zeffy.com/en-US/donation-form/empower-young-athletes-donate-to-ad-baseballs-fall-2025-program" target="_blank" rel="noopener">Donate to AD Baseball</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
       <div>
-        <h2>Join the AD Baseball Family</h2>
-        <p style="color:var(--muted)">We're looking for athletes who are coachable, hardworking, and love the game. Both 14U Major teams are building their 2026&ndash;27 rosters now.</p>
-        <div class="ty-info">
-          <div><span class="ti">&#128205;</span><span><b>Bear Creek Park</b> &mdash; Baseball Field 4, Houston, TX</span></div>
-          <div><span class="ti">&#128197;</span><span><b>Tryout dates announced by season</b> &mdash; call or text to confirm your slot</span></div>
-          <div><span class="ti">&#9200;</span><span><b>Evening sessions</b> &mdash; 6:00 PM &ndash; 8:00 PM</span></div>
-        </div>
+        <a href="index.html" class="brand" style="margin-bottom:18px"><svg width="52" height="40" viewBox="0 0 792 612" aria-hidden="true"><path fill="#c9a84c" d="M542.12,324.89c-7.3-2.44-14.91-3.84-22.61-4.14c-37.3-1.49-159.93-0.69-178.94,72.51 c0,0-6.86,34.32,24.96,31.2c0,0,30.48-2.8,24.46-24.53c-0.84-3.03-3.46-5.39-6.6-5.57c-2.73-0.16-5.69,1.09-6.63,6.71 c0,0-15.91,2.81-2.18-15.6c0,0,17.47-28.08,74.57-25.9l-54.13,230.78l-7.02-36.51c0,0-91.06,48.31-99.84-75.71 c0,0-9.98-104.69,104-156.76c0,0-39.1-12.13-12.48-62.88l35.77-70.72l54.91-0.83c0,0,6.96,114.63-41.13,124.92 c0,0.22-0.01,0.45-0.01,0.71h112.63c0-0.25,0-0.51,0-0.77c-11.05-3.73-35.65-24.42-26.02-136.16c-0.03,0-0.06-0.01-0.1-0.01 l0.96-21.12c0.02,0,0.03,0,0.05,0c-0.45-29.37,0.28-121.11,26.01-148.93H437.08c0,0,23.94,11.65,8.48,45.22l-35.21,66.77 l-5.72,11.14c0,0-8.32,22.46-49.92,14.56l24.13,29.95c0,0-129.79,276.63-201.34,284.95h64.48c0,0,0.62-30.58,9.98-36.81 c0,0,5.95,163.77,106.28,181.44l0,0c14.32,3.69,39.63,2.45,39.63,2.45c27.63,3.31,141.55,8.56,199.77-118.79 C597.65,486.45,660.96,364.64,542.12,324.89z M470.36,83.77v58.24h-34.11L470.36,83.77z M569.32,429.12 C557.69,555,442.28,561.74,442.28,561.74l45.55-194.06l-14.98-13.73c36.2-0.41,59,8.88,73.32,20.25 C562.7,387.33,571.26,408.12,569.32,429.12z"/></svg><span>AD Baseball</span></a>
+        <p class="muted" style="max-width:340px">Select youth baseball in Houston, Texas, led by MLB veteran Alex Diaz. Develop &middot; Compete &middot; Excel.</p>
       </div>
-      <div class="ty-cta">
-        <div class="pricepill">RSVP &amp; Questions</div>
-        <a class="btn btn-primary" href="tel:+17875601375" style="width:100%;justify-content:center;margin-bottom:12px">&#128222; Call (787) 560-1375</a>
-        <a class="btn btn-ghost" href="sms:+17875601375" style="width:100%;justify-content:center">&#128172; Text to RSVP</a>
-        <p>Coachable. Hardworking. Ready to work. Let's go. &#9918;&#128293;</p>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+17875601375">787-560-1375 (call or text)</a>
+        <a href="mailto:info@adbaseball.org">info@adbaseball.org</a>
+        <a href="https://www.instagram.com/alexdiazbaseball/" target="_blank" rel="noopener">Instagram &middot; @alexdiazbaseball</a>
+        <a href="https://www.facebook.com/profile.php?id=100094845499648" target="_blank" rel="noopener">Facebook</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== DONATE BAND ===== -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="band reveal">
-      <h2>Empower Young Athletes</h2>
-      <p>Your support keeps elite coaching accessible and helps fund equipment, fields, and tournament travel for our players.</p>
-      <a class="btn btn-gold" href="https://www.zeffy.com/en-US/donation-form/empower-young-athletes-donate-to-ad-baseballs-fall-2025-program" target="_blank" rel="noopener">&#10084; Donate to AD Baseball</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CONTACT ===== -->
-<section id="contact">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kick">Get In Touch</div>
-      <h2>Let's Get To Work</h2>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-card reveal d1">
-        <h3>Reach the Organization</h3>
-        <div class="contact-row"><span class="ic">&#128222;</span><div><b>Call or Text</b><span>+1 (787) 560-1375</span></div></div>
-        <div class="contact-row"><span class="ic">&#9993;</span><div><b>Email</b><span>alexmari1125@gmail.com</span></div></div>
-        <div class="contact-row"><span class="ic">&#128205;</span><div><b>Train</b><span>Bear Creek Park &middot; Houston, TX</span></div></div>
-        <div class="socials">
-          <a href="https://www.instagram.com/alexdiazbaseball/" target="_blank" rel="noopener" title="Instagram">IG</a>
-          <a href="https://www.facebook.com/profile.php?id=100094845499648" target="_blank" rel="noopener" title="Facebook">f</a>
-          <a href="https://www.youtube.com/" target="_blank" rel="noopener" title="YouTube">&#9654;</a>
-        </div>
-        <p style="color:var(--muted);font-size:.85rem;margin-top:22px">Looking for private 1-on-1 lessons with Coach Alex? Visit <a href="https://adbaseball.com" target="_blank" rel="noopener" class="gold" style="font-weight:700">adbaseball.com</a></p>
-      </div>
-      <div class="contact-card reveal d2">
-        <h3>Request Tryout Info</h3>
-        <form onsubmit="event.preventDefault();this.reset();alert('Thanks! This is a mockup form — wire it to your email or form service to go live.');">
-          <div class="fld"><label>Player Name</label><input required placeholder="First & last name"></div>
-          <div class="fld"><label>Team of Interest</label>
-            <select>
-              <option>AD Baseball Elite — 14U Majors</option>
-              <option>AD Baseball Empire — 14U Majors</option>
-              <option>Not sure yet</option>
-            </select>
-          </div>
-          <div class="fld"><label>Parent Phone</label><input required placeholder="(___) ___-____"></div>
-          <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Send Request &#9918;</button>
-        </form>
+      <div>
+        <h4>Locations</h4>
+        <p>Indoor training<br><span class="muted">4521 Brittmoore Rd, Suite 4545<br>Houston, TX 77041</span></p>
+        <p>Outdoor field<br><span class="muted">Bear Creek Park, Field #4<br>15015 Clay Rd, Houston, TX 77084</span></p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <a href="#top" class="brand"><svg width="48" height="38" viewBox="0 0 792 612" style="flex:none" aria-label="AD Baseball logo"><defs><linearGradient id="flogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#f5b418"/></linearGradient></defs><path fill="url(#flogo)" d="M542.12,324.89c-7.3-2.44-14.91-3.84-22.61-4.14c-37.3-1.49-159.93-0.69-178.94,72.51 c0,0-6.86,34.32,24.96,31.2c0,0,30.48-2.8,24.46-24.53c-0.84-3.03-3.46-5.39-6.6-5.57c-2.73-0.16-5.69,1.09-6.63,6.71 c0,0-15.91,2.81-2.18-15.6c0,0,17.47-28.08,74.57-25.9l-54.13,230.78l-7.02-36.51c0,0-91.06,48.31-99.84-75.71 c0,0-9.98-104.69,104-156.76c0,0-39.1-12.13-12.48-62.88l35.77-70.72l54.91-0.83c0,0,6.96,114.63-41.13,124.92 c0,0.22-0.01,0.45-0.01,0.71h112.63c0-0.25,0-0.51,0-0.77c-11.05-3.73-35.65-24.42-26.02-136.16c-0.03,0-0.06-0.01-0.1-0.01 l0.96-21.12c0.02,0,0.03,0,0.05,0c-0.45-29.37,0.28-121.11,26.01-148.93H437.08c0,0,23.94,11.65,8.48,45.22l-35.21,66.77 l-5.72,11.14c0,0-8.32,22.46-49.92,14.56l24.13,29.95c0,0-129.79,276.63-201.34,284.95h64.48c0,0,0.62-30.58,9.98-36.81 c0,0,5.95,163.77,106.28,181.44l0,0c14.32,3.69,39.63,2.45,39.63,2.45c27.63,3.31,141.55,8.56,199.77-118.79 C597.65,486.45,660.96,364.64,542.12,324.89z M470.36,83.77v58.24h-34.11L470.36,83.77z M569.32,429.12 C557.69,555,442.28,561.74,442.28,561.74l45.55-194.06l-14.98-13.73c36.2-0.41,59,8.88,73.32,20.25 C562.7,387.33,571.26,408.12,569.32,429.12z"/></svg><span>AD BASEBALL<small>ORGANIZATION</small></span></a>
-      <div class="foot-links">
-        <a href="#teams">Teams</a><a href="coaches.html">Coaches</a><a href="#program">Program</a>
-        <a href="#tryouts">Tryouts</a><a href="#contact">Contact</a>
-        <a href="https://adbaseball.com" target="_blank" rel="noopener">Private Lessons</a>
-      </div>
+    <div class="copy">
+      <span>&copy; 2026 AD Baseball Organization &middot; Houston, TX</span>
+      <span><a href="https://adbaseball.com" target="_blank" rel="noopener" class="gold">Private lessons with Coach Alex &rarr; adbaseball.com</a></span>
     </div>
-    <div class="copy">&copy; 2026 AD Baseball Organization &middot; Houston, TX &middot; All rights reserved.</div>
   </div>
 </footer>
-
-<script>
-  // sticky nav
-  const hdr=document.getElementById('hdr');
-  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
-  // mobile menu
-  const hamb=document.getElementById('hamb'),menu=document.getElementById('menu');
-  hamb.addEventListener('click',()=>menu.classList.toggle('open'));
-  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
-  // scroll reveal
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  // count-up
-  const counted=new WeakSet();
-  const cio=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting && !counted.has(e.target)){counted.add(e.target);run(e.target);}
-  }),{threshold:.6});
-  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
-  function run(el){
-    const end=+el.dataset.count, suf=el.dataset.suffix||'', dur=1300; let t0=null;
-    function step(t){if(!t0)t0=t;const p=Math.min((t-t0)/dur,1);
-      el.textContent=Math.floor(p*end)+(p===1?suf:'');
-      if(p<1)requestAnimationFrame(step);}
-    requestAnimationFrame(step);
-  }
-</script>
+<script src="main.js"></script>
 </body>
 </html>
