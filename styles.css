@@ -86,7 +86,8 @@ section{padding:110px 0;position:relative}
 .stat span{display:block;margin-top:8px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 
 /* team cards */
-.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.teams{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1180px){.teams{grid-template-columns:repeat(2,1fr)}}
 .team-card{border:1px solid var(--line);padding:40px 34px;background:var(--surface-2);position:relative;transition:.3s;display:flex;flex-direction:column}
 .team-card:hover{border-color:var(--line-2);transform:translateY(-4px)}
 .team-card .div{font-size:3.4rem;font-weight:300;line-height:1;color:var(--accent)}

@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Teams | AD Baseball Organization · 14U Elite, 14U Black, 15U Gold</title>
+<title>Teams | AD Baseball Organization · 12U Majors, 14U Elite, 14U Black, 15U Gold</title>
 <meta name="description" content="AD Baseball Organization teams for the 2027 season: AD Baseball Elite (14U), AD Baseball Black (14U), and AD Baseball 15U Gold (showcase, now recruiting).">
-<meta property="og:title" content="Teams | AD Baseball Organization · 14U Elite, 14U Black, 15U Gold">
+<meta property="og:title" content="Teams | AD Baseball Organization · 12U Majors, 14U Elite, 14U Black, 15U Gold">
 <meta property="og:description" content="AD Baseball Organization teams for the 2027 season: AD Baseball Elite (14U), AD Baseball Black (14U), and AD Baseball 15U Gold (showcase, now recruiting).">
 <meta property="og:image" content="/images/15u-gold-champions.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 792 612'%3E%3Cpath fill='%23c9a84c' d='M542.12,324.89c-7.3-2.44-14.91-3.84-22.61-4.14c-37.3-1.49-159.93-0.69-178.94,72.51 c0,0-6.86,34.32,24.96,31.2c0,0,30.48-2.8,24.46-24.53c-0.84-3.03-3.46-5.39-6.6-5.57c-2.73-0.16-5.69,1.09-6.63,6.71 c0,0-15.91,2.81-2.18-15.6c0,0,17.47-28.08,74.57-25.9l-54.13,230.78l-7.02-36.51c0,0-91.06,48.31-99.84-75.71 c0,0-9.98-104.69,104-156.76c0,0-39.1-12.13-12.48-62.88l35.77-70.72l54.91-0.83c0,0,6.96,114.63-41.13,124.92 c0,0.22-0.01,0.45-0.01,0.71h112.63c0-0.25,0-0.51,0-0.77c-11.05-3.73-35.65-24.42-26.02-136.16c-0.03,0-0.06-0.01-0.1-0.01 l0.96-21.12c0.02,0,0.03,0,0.05,0c-0.45-29.37,0.28-121.11,26.01-148.93H437.08c0,0,23.94,11.65,8.48,45.22l-35.21,66.77 l-5.72,11.14c0,0-8.32,22.46-49.92,14.56l24.13,29.95c0,0-129.79,276.63-201.34,284.95h64.48c0,0,0.62-30.58,9.98-36.81 c0,0,5.95,163.77,106.28,181.44l0,0c14.32,3.69,39.63,2.45,39.63,2.45c27.63,3.31,141.55,8.56,199.77-118.79 C597.65,486.45,660.96,364.64,542.12,324.89z M470.36,83.77v58.24h-34.11L470.36,83.77z M569.32,429.12 C557.69,555,442.28,561.74,442.28,561.74l45.55-194.06l-14.98-13.73c36.2-0.41,59,8.88,73.32,20.25 C562.7,387.33,571.26,408.12,569.32,429.12z'/%3E%3C/svg%3E">
@@ -36,11 +36,12 @@
   <div class="wrap">
     <span class="label">2027 Season &middot; Houston, TX</span>
     <h1>Our Teams</h1>
-    <p class="lead">Three teams, one standard. Pick a team to see its roster and open spots.</p>
+    <p class="lead">Four teams, one standard. Pick a team to see its roster and open spots.</p>
     <div class="tabs" id="tabs">
       <button class="tab" data-team="elite">14U Elite</button>
       <button class="tab" data-team="black">14U Black</button>
       <button class="tab" data-team="gold">15U Gold</button>
+      <button class="tab" data-team="twelve">12U Majors</button>
     </div>
   </div>
 </section>
@@ -104,6 +105,13 @@ var TEAMS = {
     status: "Limited open spots", openSpots: 3,
     roster: []
   },
+  twelve: {
+    name: "AD Baseball 12U Majors", division: "12U", level: "Majors", season: "2027 · Starts January",
+    blurb: ["A brand-new 12U Majors team for the 2027 season. We're looking for the next generation of AD Baseball talent.",
+            "Sign-ups are open now. Tryout dates will be announced soon. Sign up online or call or text 787-560-1375."],
+    status: "Sign-ups open", openSpots: 8,
+    roster: []
+  },
   gold: {
     name: "AD Baseball 15U Gold", division: "15U", level: "Showcase", season: "2027 · Summer showcase",
     blurb: ["Our new 15U showcase team. We're recruiting now and preparing to compete and get seen at Summer 2027 showcases.",
@@ -121,12 +129,12 @@ function renderTeam(key){
     cards += '<div class="roster-note">The 2027 roster will be posted here soon.</div>';
   }
   for(var i=0;i<t.openSpots;i++){
-    cards += '<a class="player open" href="index.html#tryouts"><b>?</b><span>'+(key==='gold'?'Claim your spot':'This could be you')+'</span></a>';
+    cards += '<a class="player open" href="'+(key==='twelve'?'12u.html#signup':key==='gold'?'15u.html#signup':'index.html#tryouts')+'"><b>?</b><span>'+(key==='gold'||key==='twelve'?'Claim your spot':'This could be you')+'</span></a>';
   }
   document.getElementById('team-mount').innerHTML =
     '<div class="team-detail reveal">'+
       '<div><span class="label gold">'+t.division+' &middot; '+t.level+'</span><h2>'+t.name+'</h2>'+t.blurb.map(function(p){return '<p>'+p+'</p>';}).join('')+
-      '<div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="'+(key==='gold'?'15u.html':'index.html#tryouts')+'">'+(key==='gold'?'15U Showcase page':'Tryout info')+'</a><a class="btn" href="tel:+17875601375">Call 787-560-1375</a></div></div>'+
+      '<div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="'+(key==='gold'?'15u.html':key==='twelve'?'12u.html':'index.html#tryouts')+'">'+(key==='gold'?'15U Showcase page':key==='twelve'?'12U sign-up':'Tryout info')+'</a><a class="btn" href="tel:+17875601375">Call 787-560-1375</a></div></div>'+
       '<div class="facts">'+
         '<div class="row"><span>Division</span><span>'+t.division+'</span></div>'+
         '<div class="row"><span>Level</span><span>'+t.level+'</span></div>'+
