@@ -44,6 +44,8 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(14,13,13,.94);backdr
 .nav ul a.nav-cta{background:var(--primary);padding:10px 16px;opacity:1;color:var(--fg)}
 .nav ul a.nav-cta:hover,.nav ul a.nav-cta[aria-current=page]{background:var(--primary-2);color:var(--fg)}
 .nav ul a.nav-donate{border:1px solid var(--accent);color:var(--accent);padding:9px 14px;opacity:1}
+.nav ul a.nav-ig{display:inline-flex;align-items:center;gap:8px;opacity:.9}
+.nav ul a.nav-ig .ig-txt{display:none}
 .lang-toggle{background:transparent;border:1px solid var(--line-2);color:var(--fg);font:inherit;font-size:.8rem;font-weight:600;letter-spacing:.1em;padding:9px 12px;cursor:pointer;min-height:40px}
 .lang-toggle:hover{border-color:var(--accent);color:var(--accent)}
 .burger{display:none;background:none;border:1px solid var(--line-2);color:var(--fg);cursor:pointer;padding:10px 12px;font:inherit;font-size:.8rem;font-weight:600;letter-spacing:.1em;min-height:44px}
@@ -204,6 +206,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;font-size:.95rem}
   .nav ul.open{display:flex}
   .nav ul li a,.nav ul li .lang-toggle{display:block;padding:14px 24px;width:100%;text-align:left}
   .nav ul a.nav-cta,.nav ul a.nav-donate{margin:6px 24px;width:auto;text-align:center}
+  .nav ul a.nav-ig{display:flex}.nav ul a.nav-ig .ig-txt{display:inline}
   .team-section,.split,.contact-grid{grid-template-columns:1fr;gap:28px}
   .try-grid{grid-template-columns:1fr}
   .ig-grid{grid-template-columns:repeat(2,1fr)}
