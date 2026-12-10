@@ -1,10 +1,17 @@
-/12u    /12u.html    200
-/12U    /12u.html    301
-/15u    /15u.html    200
-/15U    /15u.html    301
-/tryouts    /15u.html    301
-/team    /teams.html    301
-/coaches    /coaches.html    301
-/donate    https://www.zeffy.com/en-US/donation-form/fuel-the-future-ad-baseball-2027-season    302
-/shop    /    301
-/product-page/*    /    301
+# Old and moved URLs -> current 2027 pages
+/12u              /teams#12u-majors   301!
+/12U              /teams#12u-majors   301!
+/12u.html         /teams#12u-majors   301!
+/12u-thanks.html  /thanks             301!
+/15u-thanks.html  /thanks             301!
+/15U              /15u                301
+/team             /teams              301
+/about            /                   301
+/about-us         /                   301
+/donate           https://www.zeffy.com/en-US/donation-form/fuel-the-future-ad-baseball-2027-season   302
+/shop             /                   301
+/shop/*           /                   301
+/product-page/*   /                   301
+/blank            /                   301
+/blog             /                   301
+/blog/*           /                   301
