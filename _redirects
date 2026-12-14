@@ -1,9 +1,9 @@
 # Old and moved URLs -> current 2027 pages
-/12u              /teams#12u-majors   301!
-/12U              /teams#12u-majors   301!
-/12u.html         /teams#12u-majors   301!
-/12u-thanks.html  /thanks             301!
-/15u-thanks.html  /thanks             301!
+/12u              /teams              301
+/12U              /teams              301
+/12u.html         /teams              301
+/12u-thanks.html  /thanks             301
+/15u-thanks.html  /thanks             301
 /15U              /15u                301
 /team             /teams              301
 /about            /                   301
