@@ -1,11 +1,13 @@
-# Old and moved URLs -> current 2027 pages
-/12u              /teams              301
-/12U              /teams              301
-/12u.html         /teams              301
-/12u-thanks.html  /thanks             301
-/15u-thanks.html  /thanks             301
+# Old and moved URLs -> current pages
+/12u              /teams              301!
+/12U              /teams              301!
+/12u.html         /teams              301!
+/12u-thanks.html  /thanks             301!
+/15u-thanks.html  /thanks             301!
 /15U              /15u                301
 /team             /teams              301
+/elite            /teams              301
+/tryout           /tryouts            301
 /about            /                   301
 /about-us         /                   301
 /donate           https://www.zeffy.com/en-US/donation-form/fuel-the-future-ad-baseball-2027-season   302

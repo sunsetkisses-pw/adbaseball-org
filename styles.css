@@ -225,3 +225,31 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;font-size:.95rem}
   .btns .btn{width:100%}
   .facts .row{flex-direction:column;gap:2px}.facts dd{text-align:left}
 }
+
+/* ===== 2027 single-team additions ===== */
+.lead-p{font-size:1.15rem;color:var(--fg);margin-bottom:22px}
+.alert{background:linear-gradient(90deg,rgba(138,31,51,.55),rgba(138,31,51,.18));border-top:1px solid rgba(209,173,82,.45);border-bottom:1px solid rgba(209,173,82,.45)}
+.alert .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:22px}
+.alert p{font-size:1.08rem;margin-top:4px}
+.timeline{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:tl;position:relative}
+.timeline li{border:1px solid var(--line);background:var(--surface);padding:26px 22px;position:relative}
+.timeline li:first-child{border-color:rgba(209,173,82,.6);box-shadow:inset 0 3px 0 var(--accent)}
+.timeline .tl-n{display:block;font-size:.8rem;color:var(--dim);letter-spacing:.2em;margin-bottom:10px}
+.timeline .tl-d{display:block;color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;margin-bottom:6px}
+.timeline h3{font-size:1.35rem;margin-bottom:8px}
+.timeline p{color:var(--muted);font-size:.97rem}
+.sched{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.sched li{border:1px solid var(--line);background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.sched li b{font-size:1.2rem;font-weight:600}
+.sched li span{color:var(--muted);font-size:.88rem;letter-spacing:.04em}
+.sched li.hl{border-color:rgba(209,173,82,.6)}
+.sched li.hl span{color:var(--accent);font-weight:600}
+.staff-mini{list-style:none;border:1px solid var(--line);background:var(--surface)}
+.staff-mini li{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.staff-mini li:last-child{border-bottom:0}
+.staff-mini span{color:var(--muted);text-align:right}
+.coach-grid.three{grid-template-columns:repeat(3,1fr)}
+.coach-card .ini{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:3.4rem;font-weight:300;letter-spacing:.06em;color:var(--accent);background:radial-gradient(ellipse at 30% 20%,rgba(138,31,51,.45),var(--surface-2) 70%);border-bottom:1px solid var(--line)}
+@media(max-width:1080px){.timeline{grid-template-columns:repeat(2,1fr)}.coach-grid.three{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.alert .wrap{flex-direction:column;align-items:flex-start}}
+@media(max-width:560px){.timeline,.coach-grid.three{grid-template-columns:1fr}}
